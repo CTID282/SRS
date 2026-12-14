@@ -24,17 +24,17 @@ Steps = mean control steps of successful episodes.
 
 ## Setup
 
-Linux, NVIDIA GPU (≥ 20 GB), Python 3.11.
+Linux, NVIDIA GPU, Python 3.11. MuJoCo rendering needs EGL:
+`sudo apt-get install libgl1 libegl1 libglvnd0`.
 
 ```bash
-git clone --recurse-submodules <this repo> SRS && cd SRS
+git clone --recurse-submodules https://github.com/CTID282/SRS.git && cd SRS
 bash setup.sh
 source .venv/bin/activate
 ```
 
 The π0.5 checkpoint (`gs://openpi-assets/checkpoints/pi05_libero`, ~12 GB) and the
-PaliGemma tokenizer are downloaded on first use into `openpi/`
-(override with `OPENPI_DATA_HOME`).
+PaliGemma tokenizer are downloaded on first use into `openpi/`.
 
 ## Inference / evaluation
 
@@ -47,10 +47,6 @@ python scripts/evaluate.py --models models --methods base srs --tasks 0 --episod
 Per-task results are written to `eval_results/` with a summary in `eval_results/results.csv`.
 Results can differ slightly across GPUs and numerical kernels.
 
-The inference loop is in `scripts/evaluate.py` (`worker`): every 10 control steps,
-`agent.sample_actions` gives the steering noise, π0.5 decodes it into an action chunk,
-and `agent.select_action` refines the chunk and chooses between the two.
-
 ## Training
 
 ```bash
@@ -59,7 +55,6 @@ python scripts/train.py --task 0 --gpu 0        # 50,000 environment steps, seed
 
 The checkpoint, `train.log` and `record.json` are written to `runs/task_000_s0/`.
 Hyperparameters of the released checkpoints are listed in `scripts/train.py`.
-W&B logging runs in offline mode unless `WANDB_MODE` is set.
 
 ## Layout
 
@@ -77,7 +72,3 @@ This code builds on [DSRL for π0](https://github.com/nakamotoo/dsrl_pi0) (MIT) 
 [jaxrl2](https://github.com/ikostrikov/jaxrl2) (MIT), and uses
 [openpi](https://github.com/Physical-Intelligence/openpi) (Apache 2.0) and
 [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) (MIT).
-
-## License
-
-MIT — see [LICENSE](LICENSE).
