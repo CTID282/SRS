@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+runs/
+models/
+eval_results/
+wandb/
+jaxrl2/utils/wandb_config.py
+openpi-assets/

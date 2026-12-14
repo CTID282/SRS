@@ -1,0 +1,6 @@
+[submodule "openpi"]
+	path = openpi
+	url = https://github.com/arayabrain/openpi_pub.git
+[submodule "LIBERO"]
+	path = LIBERO
+	url = https://github.com/nakamotoo/LIBERO.git
