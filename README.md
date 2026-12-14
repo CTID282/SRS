@@ -68,7 +68,4 @@ LIBERO/       simulator and benchmark (submodule)
 
 ## Acknowledgements
 
-This code builds on [DSRL for π0](https://github.com/nakamotoo/dsrl_pi0) (MIT) and
-[jaxrl2](https://github.com/ikostrikov/jaxrl2) (MIT), and uses
-[openpi](https://github.com/Physical-Intelligence/openpi) (Apache 2.0) and
-[LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) (MIT).
+This code builds on [DSRL for π0](https://github.com/nakamotoo/dsrl_pi0).
